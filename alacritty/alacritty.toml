@@ -1,6 +1,6 @@
 [font] 
 size = 22.0
-normal = { family = "Aporetic Sans Mono", style = "Regular" }
+normal = { family = "Iosevka NF", style = "Regular" }
 
 [window]
 startup_mode = "Maximized"

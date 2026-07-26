@@ -43,9 +43,10 @@ export XDG_CACHE_HOME="$HOME/.cache"
 export SUDO_EDITOR=nvim
 export RLWRAP_HOME="$HOME/.local/share/rlwrap"
 export JAVAFX="$HOME/Projects/libs/javafx-sdk-25.0.3/lib"
+export DOTNET_ROOT="$HOME/.dotnet"
 
 # programs that use LS_COLORS for colors
-eval $(dircolors -b ~/.dircolors)
+# eval $(dircolors -b ~/.dircolors)
 eval "$(starship init bash)"
 eval "$(zoxide init bash)"
 
@@ -86,4 +87,5 @@ appendpath () {
 }
 appendpath "$HOME/.local/bin"
 appendpath "$HOME/Software/AppImages"
+appendpath "$HOME/.dotnet"
 appendpath "$HOME/.cargo/bin"

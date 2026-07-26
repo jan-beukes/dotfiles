@@ -9,7 +9,7 @@ vim.opt.expandtab = true
 vim.opt.autoindent = true
 vim.opt.smartindent = true
 -- C indent is so cooked man
-vim.opt.cinoptions = 'l1,b1,(s,m1,j1,+0'
+vim.opt.cinoptions = 'L0,l1,b1,(s,m1,j1,+0'
 
 vim.opt.timeout = false
 vim.opt.autochdir = true

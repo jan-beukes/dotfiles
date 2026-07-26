@@ -54,7 +54,7 @@ syntax match odinFixMe "FIXME"
 syntax match odinNoCheckin "NOCHECKIN"
 syntax match odinHack "HACK"
 
-syntax keyword odinDataType string cstring bool b8 b16 b32 b64 rune any rawptr f16 f32 f64 f16le f16be f32le f32be f64le f64be u8 u16 u32 u64 u128 u16le u32le u64le u128le u16be u32be u64be u128be uint uintptr i8 i16 i32 i64 i128 i16le i32le i64le i128le i16be i32be i64be i128be int complex complex32 complex64 complex128 quaternion quaternion64 quaternion128 quaternion256 matrix typeid
+syntax keyword odinDataType string cstring bool b8 b16 b32 b64 byte rune any rawptr f16 f32 f64 f16le f16be f32le f32be f64le f64be u8 u16 u32 u64 u128 u16le u32le u64le u128le u16be u32be u64be u128be uint uintptr i8 i16 i32 i64 i128 i16le i32le i64le i128le i16be i32be i64be i128be int complex complex32 complex64 complex128 quaternion quaternion64 quaternion128 quaternion256 matrix typeid
 syntax keyword odinBool true false
 syntax keyword odinNull nil
 syntax keyword odinDynamic dynamic
@@ -87,7 +87,7 @@ syntax region odinAttribute
       \ start="@\ze(" end="\ze)"
       \ transparent oneline
 
-syntax match odinConstant "\v<[A-Z0-9,_]+>" display
+" syntax match odinConstant "\v<[A-Z0-9,_]+>" display
 syntax match odinRange "\.\." display
 syntax match odinHalfRange "\.\.\<" display
 syntax match odinTernaryQMark "?" display
@@ -95,10 +95,9 @@ syntax match odinDeclaration "\:\:\?" display
 syntax match odinDeclAssign ":=" display
 syntax match odinReturnOp "->" display
 
-syntax match odinImaginary "\-\?\<[0-9][0-9_]*\%(\%(\.[0-9][0-9_]*\)\=\%([eE][+-]\=[0-9_]\+\)\=\)\=i\>" display
-
 syntax match odinInteger "\-\?\<\d\+\>" display
-syntax match odinFloat "\-\?\<[0-9][0-9_]*\%(\.[0-9][0-9_]*\)\%([eE][+-]\=[0-9_]\+\)\=" display
+syntax match odinFloat "\-\?\<[0-9][0-9_]*\(\.[0-9][0-9_]*\)\=\([eE][+-]\=[0-9_]\+\)\=" display
+syntax match odinImaginary "\-\?\<[0-9][0-9_]*\(\.[0-9][0-9_]*\)\=\([eE][+-]\=[0-9_]\+\)\=i" display
 syntax match odinHex "\<0[xX][0-9A-Fa-f]\+\>" display
 syntax match odinDoz "\<0[zZ][0-9a-bA-B]\+\>" display
 syntax match odinOct "\<0[oO][0-7]\+\>" display
@@ -181,7 +180,7 @@ highlight link odinBitField Structure
 highlight link odinBitSet Structure
 
 highlight link odinFunctionDecl Function
-"highlight link odinFunctionCall Function
+highlight link odinFunctionCall Function
 
 highlight link odinMacro Macro
 highlight link odinIf Conditional
@@ -205,7 +204,7 @@ highlight link odinTemplate Constant
 highlight link odinAttribute Keyword
 highlight link odinDataType Type
 highlight link odinBool Boolean
-highlight link odinConstant Constant
+" highlight link odinConstant Constant
 highlight link odinNull Type
 highlight link odinInteger Number
 highlight link odinFloat Float

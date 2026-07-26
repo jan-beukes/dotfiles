@@ -36,8 +36,6 @@ require('lazy').setup({
     end,
   },
 
-  'bakpakin/janet.vim',
-
   { 'windwp/nvim-autopairs', event = 'InsertEnter', config = true },
 
   {
@@ -45,7 +43,7 @@ require('lazy').setup({
     config = function()
       require('mini.ai').setup { n_lines = 500 }
       require('mini.surround').setup()
-      -- Simple statusline.
+      -- Simple statuslinep.
       local statusline = require 'mini.statusline'
       statusline.setup { use_icons = vim.g.have_nerd_font }
       statusline.section_location = function()

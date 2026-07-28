@@ -43,6 +43,7 @@ vim.filetype.add({
     ["asm"] = "nasm",
   }
 })
+
 --[[ Search Path ]]
 vim.opt.path:append('/usr/include')
 vim.opt.path:append('/usr/local/include')
@@ -82,4 +83,17 @@ end, {
     nargs = '*',
     complete = 'shellcmd'
 })
+
+-- Plugins
 require 'plugins'
+
+-- [[ Treesitter guys ]]
+-- need to do this after lazy fucks with path
+vim.opt.rtp:prepend("/usr/share/tree-sitter")
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = { "html", "css", "javascript" },
+    callback = function(args)
+        pcall(vim.treesitter.start, args.buf)
+    end,
+})
+

@@ -72,10 +72,18 @@ vim.api.nvim_create_autocmd('TextYankPost', {
     vim.highlight.on_yank()
   end,
 })
+
+-- Tree sitter highlighting
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { 'html', 'js', 'css' },
+  callback = function() vim.treesitter.start() end,
+})
+
 -- remove auto comment inserts
 vim.api.nvim_create_autocmd('BufWinEnter', {
   command = 'set formatoptions-=ro | set formatoptions+=t',
 })
+
 -- Create new split for terminal commands
 vim.api.nvim_create_user_command('T', function(opts)
   vim.cmd('horizontal terminal ' .. opts.args)
@@ -86,14 +94,3 @@ end, {
 
 -- Plugins
 require 'plugins'
-
--- [[ Treesitter guys ]]
--- need to do this after lazy fucks with path
-vim.opt.rtp:prepend("/usr/share/tree-sitter")
-vim.api.nvim_create_autocmd("FileType", {
-    pattern = { "html", "css", "javascript" },
-    callback = function(args)
-        pcall(vim.treesitter.start, args.buf)
-    end,
-})
-

@@ -77,15 +77,19 @@ require('lazy').setup({
     }
   },
 
+  -- Tree sitter parsers
+  {
+    'nvim-treesitter/nvim-treesitter',
+    lazy = false,
+    build = ':TSUpdate'
+  },
+
   -- Fuzzy find
   {
     'nvim-telescope/telescope.nvim',
     event = 'VimEnter',
     dependencies = { 'nvim-lua/plenary.nvim' },
     config = function()
-      require('telescope').setup({
-        defaults = { preview = { treesitter = { disable = { 'c' } } } }
-      })
       local builtin = require('telescope.builtin')
       vim.keymap.set('n', '<leader>sh', builtin.help_tags, { desc = '[S]earch [H]elp' })
       vim.keymap.set('n', '<leader>sk', builtin.keymaps, { desc = '[S]earch [K]eymaps' })

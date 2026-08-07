@@ -45,6 +45,10 @@ export RLWRAP_HOME="$HOME/.local/share/rlwrap"
 export JAVAFX="$HOME/Projects/libs/javafx-sdk-25.0.3/lib"
 export DOTNET_ROOT="$HOME/.dotnet"
 
+# Prompt
+# export PROMPT_DIRTRIM=2
+# export PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+
 # programs that use LS_COLORS for colors
 # eval $(dircolors -b ~/.dircolors)
 eval "$(starship init bash)"

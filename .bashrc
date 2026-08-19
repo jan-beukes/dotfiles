@@ -49,8 +49,8 @@ export DOTNET_ROOT="$HOME/.dotnet"
 # export PROMPT_DIRTRIM=2
 # export PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
 
-# programs that use LS_COLORS for colors
-# eval $(dircolors -b ~/.dircolors)
+# programs that use LS_COLORS for colors (like fd)
+eval $(dircolors -b ~/.dircolors)
 eval "$(starship init bash)"
 eval "$(zoxide init bash)"
 
@@ -73,7 +73,7 @@ alias du='du -h'
 # Wine gives constant errors for egl and driver loading. This tells mesa to use the zink driver which
 # Seems to stop the warnings.
 # Zink is probably fine for just my windows dev stuff https://docs.mesa3d.org/drivers/zink.html 
-alias wine='MESA_LOADER_DRIVER_OVERRIDE=zink wine'
+# alias wine='MESA_LOADER_DRIVER_OVERRIDE=zink wine'
 
 # Automatically do an ls after each cd
 cd() {

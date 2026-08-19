@@ -1,9 +1,5 @@
 " modified version of https://github.com/Tetralux/odin.vim
 
-if exists("b:current_syntax")
-  finish
-endif
-
 syntax sync minlines=600
 
 syntax keyword odinAsm asm

@@ -8,8 +8,8 @@ vim.opt.tabstop = 4
 vim.opt.expandtab = true
 vim.opt.autoindent = true
 vim.opt.smartindent = true
--- C indent is so cooked man
-vim.opt.cinoptions = 'L0,l1,b1,(s,m1,j1,+0'
+-- C indent is so fucking cooked man :(
+vim.opt.cinoptions = 'L0,l1,b1,(s,m1,j1,J1,+0'
 
 vim.opt.timeout = false
 vim.opt.autochdir = true
@@ -73,16 +73,51 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
--- Tree sitter highlighting
+-- Custom Tree sitter commands
+local treesitter_enabled = { 'html', 'javascript', 'css', 'javascriptreact' }
+
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = { 'html', 'js', 'css' },
-  callback = function() vim.treesitter.start() end,
+  callback = function(args)
+    local ft = vim.bo[args.buf].filetype
+    if vim.tbl_contains(treesitter_enabled, ft) then
+      local ok = pcall(vim.treesitter.start)
+      if not ok then
+        print("Could not start parser for '" .. ft .. "'")
+      end
+    end
+  end,
 })
 
+-- Enable or disable treesitter for thie language of the current buffer
+vim.api.nvim_create_user_command('TSEnable', function()
+  local ft = vim.bo.filetype
+  if not vim.tbl_contains(treesitter_enabled, ft) then
+    table.insert(treesitter_enabled, ft)
+  end
+  local ok = pcall(vim.treesitter.start)
+  if not ok then
+    print("Could not enable parser for '" .. ft .. "'")
+  end
+end, {})
+
+vim.api.nvim_create_user_command('TSDisable', function()
+  local ft = vim.bo.filetype
+  for i, v in ipairs(treesitter_enabled) do
+    if v == ft then
+      table.remove(treesitter_enabled, i)
+      break
+    end
+  end
+  pcall(vim.treesitter.stop)
+  if not ok then
+    print("Could not disable parser for '" .. ft .. "'")
+  end
+end, {})
+
 -- remove auto comment inserts
-vim.api.nvim_create_autocmd('BufWinEnter', {
-  command = 'set formatoptions-=ro | set formatoptions+=t',
-})
+-- vim.api.nvim_create_autocmd('BufWinEnter', {
+--   command = 'set formatoptions-=ro | set formatoptions+=t',
+-- })
 
 -- Create new split for terminal commands
 vim.api.nvim_create_user_command('T', function(opts)

@@ -24,14 +24,11 @@ require('lazy').setup({
         color_overrides = {
           dark = {
             colors = function(colors)
-              return {
-                comments = colors.comments:lightened(8),
-              }
+              return { comments = colors.comments:lightened(8) }
             end,
           }
         },
       })
-
       vim.cmd.colorscheme 'mellifluous'
     end,
   },
@@ -90,6 +87,9 @@ require('lazy').setup({
     event = 'VimEnter',
     dependencies = { 'nvim-lua/plenary.nvim' },
     config = function()
+      require('telescope').setup({
+        defaults = { preview = { treesitter = { disable = { 'c' } } } }
+      })
       local builtin = require('telescope.builtin')
       vim.keymap.set('n', '<leader>sh', builtin.help_tags, { desc = '[S]earch [H]elp' })
       vim.keymap.set('n', '<leader>sk', builtin.keymaps, { desc = '[S]earch [K]eymaps' })
@@ -100,10 +100,8 @@ require('lazy').setup({
       vim.keymap.set('n', '<leader>sr', builtin.resume, { desc = '[S]earch [R]esume' })
       vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = '[S]earch Recent Files' })
       vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = '[ ] Find existing buffers' })
-
       vim.keymap.set('n', '<leader>sb', function() builtin.grep_string({ grep_open_files = true }) end,
       { desc = '[S]earch word in Open [B]uffers' })
-
       vim.keymap.set('n', '<leader>s/', function()
         builtin.live_grep({ grep_open_files = true, prompt_title = 'Live Grep in Open Files'})
       end, { desc = '[S]earch [/] in Open Files' })

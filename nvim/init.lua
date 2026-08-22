@@ -88,29 +88,15 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
--- Enable or disable treesitter for thie language of the current buffer
 vim.api.nvim_create_user_command('TSEnable', function()
-  local ft = vim.bo.filetype
-  if not vim.tbl_contains(treesitter_enabled, ft) then
-    table.insert(treesitter_enabled, ft)
-  end
-  local ok = pcall(vim.treesitter.start)
-  if not ok then
-    print("Could not enable parser for '" .. ft .. "'")
+  if not pcall(vim.treesitter.start) then
+    print("Could not enable parser")
   end
 end, {})
 
 vim.api.nvim_create_user_command('TSDisable', function()
-  local ft = vim.bo.filetype
-  for i, v in ipairs(treesitter_enabled) do
-    if v == ft then
-      table.remove(treesitter_enabled, i)
-      break
-    end
-  end
-  pcall(vim.treesitter.stop)
-  if not ok then
-    print("Could not disable parser for '" .. ft .. "'")
+  if not pcall(vim.treesitter.stop) then
+    print("Could not disable parser")
   end
 end, {})
 

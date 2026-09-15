@@ -11,6 +11,8 @@ vim.opt.rtp:prepend(lazypath)
 
 require('lazy').setup({
   -- Colorscheme
+  'Tetralux/odin.vim',
+
   {
     'ramojus/mellifluous.nvim',
     config = function()
@@ -78,7 +80,13 @@ require('lazy').setup({
   {
     'nvim-treesitter/nvim-treesitter',
     lazy = false,
-    build = ':TSUpdate'
+    build = ':TSUpdate',
+    config = function()
+      vim.api.nvim_create_autocmd('FileType', {
+        pattern = { 'odin', 'html', 'javascriptreact' },
+        callback = function() pcall(vim.treesitter.start) end,
+      })
+    end
   },
 
   -- Fuzzy find

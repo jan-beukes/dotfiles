@@ -43,7 +43,6 @@ export XDG_CACHE_HOME="$HOME/.cache"
 export SUDO_EDITOR=nvim
 export RLWRAP_HOME="$HOME/.local/share/rlwrap"
 export JAVAFX="$HOME/Projects/libs/javafx-sdk-25.0.3/lib"
-export DOTNET_ROOT="$HOME/.dotnet"
 
 # Prompt
 # export PROMPT_DIRTRIM=2

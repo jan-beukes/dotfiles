@@ -73,33 +73,6 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
--- Custom Tree sitter commands
-local treesitter_enabled = { 'html', 'javascript', 'css', 'javascriptreact' }
-
-vim.api.nvim_create_autocmd('FileType', {
-  callback = function(args)
-    local ft = vim.bo[args.buf].filetype
-    if vim.tbl_contains(treesitter_enabled, ft) then
-      local ok = pcall(vim.treesitter.start)
-      if not ok then
-        print("Could not start parser for '" .. ft .. "'")
-      end
-    end
-  end,
-})
-
-vim.api.nvim_create_user_command('TSEnable', function()
-  if not pcall(vim.treesitter.start) then
-    print("Could not enable parser")
-  end
-end, {})
-
-vim.api.nvim_create_user_command('TSDisable', function()
-  if not pcall(vim.treesitter.stop) then
-    print("Could not disable parser")
-  end
-end, {})
-
 -- remove auto comment inserts
 -- vim.api.nvim_create_autocmd('BufWinEnter', {
 --   command = 'set formatoptions-=ro | set formatoptions+=t',

@@ -49,7 +49,8 @@ vim.opt.path:append('/usr/include')
 vim.opt.path:append('/usr/local/include')
 vim.opt.path:append('/usr/lib/gcc/x86_64-pc-linux-gnu/*/include')
 vim.opt.path:append('/home/jan/Projects/libs/**')
-vim.opt.path:append(vim.fn.system 'odin root' .. '**')
+local odin_root = vim.fn.system 'odin root'
+vim.opt.path:append({ odin_root .. 'core/**', odin_root .. "vendor/**", odin_root .. "base/**" })
 
 --[[ Keymaps ]]
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>')

@@ -1,32 +1,25 @@
+# Font
 font-family = "Iosevka NF"
+font-style = "Regular"
 font-size = 22
-window-theme = ghostty
-background = 1c1c1c
-theme = Mellifluous
 
+# Window
 window-decoration = server
+maximize = true
+confirm-close-surface = false
+app-notifications = no-clipboard-copy
+
 shell-integration-features = no-cursor
 cursor-style = block
+cursor-style-blink = false
 cursor-opacity = 0.8
 adjust-cursor-thickness = 1
-app-notifications = no-clipboard-copy
-confirm-close-surface = false
-maximize = true
+
+# Theme
+background-opacity = 0.98
+background-image-opacity = 0.01
+theme = Mellifluous
+background = 181818
 
 # keybinds
-keybind = ctrl+shift+n=next_tab
-keybind = ctrl+shift+p=previous_tab
-keybind = ctrl+shift+x=close_tab
-keybind = ctrl+shift+u=scroll_page_up
-keybind = ctrl+shift+d=scroll_page_down
-
-keybind = ctrl+shift+s=write_scrollback_file:paste
-
-keybind = ctrl+shift+"=new_split:down
-keybind = ctrl+shift+%=new_split:right
-
-keybind = ctrl+shift+h=goto_split:left
-keybind = ctrl+shift+j=goto_split:down
-keybind = ctrl+shift+k=goto_split:up
-keybind = ctrl+shift+l=goto_split:right
-keybind = ctrl+shift+q=close_surface
+keybind = shift+enter=text:\x1b\r

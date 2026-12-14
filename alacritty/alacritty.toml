@@ -3,6 +3,7 @@ size = 22.0
 normal = { family = "Iosevka NF", style = "Regular" }
 
 [window]
+opacity = 0.99
 startup_mode = "Maximized"
 
 [env]
@@ -40,3 +41,8 @@ blue = "0x5a6599"
 magenta = "0x9c6995"
 cyan = "0x74a39e"
 white = "0xffffff"
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"

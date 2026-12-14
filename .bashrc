@@ -72,7 +72,7 @@ alias du='du -h'
 # Wine gives constant errors for egl and driver loading. This tells mesa to use the zink driver which
 # Seems to stop the warnings.
 # Zink is probably fine for just my windows dev stuff https://docs.mesa3d.org/drivers/zink.html 
-# alias wine='MESA_LOADER_DRIVER_OVERRIDE=zink wine'
+alias wine='MESA_LOADER_DRIVER_OVERRIDE=zink wine'
 
 # Automatically do an ls after each cd
 cd() {
@@ -90,5 +90,4 @@ appendpath () {
 }
 appendpath "$HOME/.local/bin"
 appendpath "$HOME/Software/AppImages"
-appendpath "$HOME/.dotnet"
 appendpath "$HOME/.cargo/bin"
